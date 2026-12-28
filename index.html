@@ -1,0 +1,9 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFFSIDE · Сервер комнат</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071728;color:#e8f4ff;font:17px/1.55 system-ui;display:grid;place-items:center;min-height:100svh;padding:22px}main{width:min(100%,570px);padding:clamp(20px,5vw,44px);background:#10283f;border-top:5px solid #79f4bf;border-radius:8px}small{color:#79f4bf;font-weight:bold;letter-spacing:2px}h1{font-size:clamp(26px,6vw,40px);line-height:1.1;margin:18px 0}input,button{width:100%;padding:14px;border:0;border-radius:6px;font-size:16px}input{background:#051524;color:white;margin:14px 0}button{background:#79f4bf;font-weight:700;cursor:pointer}p{color:#c5d9ee}</style>
+<main><small>OFFSIDE / 1.2</small><h1>Сервер запущен</h1>
+<p>В игре нажми <b>6</b>, вставь адрес в поле приглашения и нажми <b>«Создать онлайн»</b>.</p>
+<input readonly id="addr" aria-label="Адрес сервера" onclick="this.select()"><button id="copy">Скопировать адрес</button>
+<p>В комнате нажми «Скопировать» и отправь приглашение друзьям. Они вставляют его в игре и нажимают «Подключиться».</p></main>
+<script>const addr=document.querySelector('input'),btn=document.querySelector('button');addr.value=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/v12';btn.onclick=async()=>{addr.select();try{await navigator.clipboard.writeText(addr.value);btn.textContent='Адрес скопирован'}catch{btn.textContent='Нажми Ctrl + C'}}</script></html>
